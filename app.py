@@ -54,6 +54,16 @@ with st.sidebar:
         st.rerun()
 
     st.divider()
+    st.subheader("Settings")
+    top_k = st.slider(
+        "Chunks to retrieve (top_k)", min_value=1, max_value=10, value=config.TOP_K
+    )
+    temperature = st.slider(
+        "Temperature", min_value=0.0, max_value=1.0,
+        value=config.LLM_TEMPERATURE, step=0.1,
+    )
+
+    st.divider()
     st.subheader("Stored documents")
     documents = vector_store.list_documents()
     if documents:
@@ -114,7 +124,7 @@ if question:
     render_message(user_message)
 
     with st.spinner("Searching your notes..."):
-        result = rag_pipeline.ask(question)
+        result = rag_pipeline.ask(question, top_k=top_k, temperature=temperature)
 
     assistant_message = {
         "role": "assistant",
