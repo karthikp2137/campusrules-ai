@@ -37,7 +37,7 @@ COLLECTION_NAME = "campusnotes"   # name of our collection inside ChromaDB
 
 # ---------- Model settings ----------
 EMBEDDING_MODEL_NAME = "all-MiniLM-L6-v2"   # turns text into numbers (runs locally, free)
-LLM_MODEL_NAME = "gemini-2.5-flash"         # Gemini model that writes the answer
+LLM_MODEL_NAME = "gemini-3.5-flash"         # Gemini model that writes the answer
 LLM_TEMPERATURE = 0.2   # low = focused and factual, high = more creative
 
 

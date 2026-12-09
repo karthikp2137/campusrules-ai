@@ -1,0 +1,113 @@
+"""
+llm.py
+------
+Sends the question and the retrieved chunks to Gemini and returns the answer.
+
+This is the "G" (Generation) in RAG.
+The system prompt forces Gemini to answer ONLY from the notes we give it.
+"""
+
+from google import genai
+from google.genai import types
+
+from src import config
+
+NOT_FOUND_MESSAGE = "I could not find this information in the uploaded documents."
+
+SYSTEM_PROMPT = f"""You are a helpful study assistant for college students.
+
+Answer the user's question using ONLY the provided context from their uploaded PDF notes.
+
+Rules:
+1. Do not use outside knowledge.
+2. If the answer is not present in the context, reply exactly:
+   "{NOT_FOUND_MESSAGE}"
+3. Do not invent facts, formulas, definitions, or examples.
+4. Explain the answer in simple language.
+5. If relevant information is available, cite the source document name and page number.
+6. Use headings, bullet points, and examples where helpful.
+"""
+
+
+def build_context(chunks: list[dict]) -> str:
+    """Join the retrieved chunks into one text block, labelling each source."""
+    parts = []
+    for chunk in chunks:
+        label = f"[Source: {chunk['document_name']}, page {chunk['page_number']}]"
+        parts.append(f"{label}\n{chunk['text']}")
+    return "\n\n---\n\n".join(parts)
+
+
+def unique_sources(chunks: list[dict]) -> list[dict]:
+    """List each (document, page) pair once, in a tidy order."""
+    pairs = {(c["document_name"], c["page_number"]) for c in chunks}
+    return [
+        {"document_name": name, "page_number": page}
+        for name, page in sorted(pairs)
+    ]
+
+
+def generate_answer(
+    question: str,
+    chunks: list[dict],
+    temperature: float = config.LLM_TEMPERATURE,
+) -> dict:
+    """
+    Ask Gemini to answer using only the given chunks.
+
+    Returns a dict:
+        answer  - the answer text ("" if there was an error)
+        sources - list of {"document_name", "page_number"}
+        error   - an error message, or None if everything worked
+    """
+    # Nothing was retrieved, so there is nothing to answer from.
+    if not chunks:
+        return {"answer": NOT_FOUND_MESSAGE, "sources": [], "error": None}
+
+    api_key = config.get_api_key()
+    if not api_key:
+        return {
+            "answer": "",
+            "sources": [],
+            "error": "Gemini API key not found. Add GEMINI_API_KEY to your .env file.",
+        }
+
+    user_message = (
+        f"Context from the student's notes:\n\n{build_context(chunks)}\n\n"
+        f"Question: {question}"
+    )
+
+    try:
+        client = genai.Client(api_key=api_key)
+        response = client.models.generate_content(
+            model=config.LLM_MODEL_NAME,
+            contents=user_message,
+            config=types.GenerateContentConfig(
+                system_instruction=SYSTEM_PROMPT,
+                temperature=temperature,
+            ),
+        )
+        answer = (response.text or "").strip()
+    except Exception as error:
+        message = str(error)
+        if "429" in message or "quota" in message.lower():
+            friendly = "Gemini rate limit reached. Please wait a minute and try again."
+        elif "404" in message or "not found" in message.lower():
+            friendly = (
+                f"Gemini model '{config.LLM_MODEL_NAME}' was not found. "
+                "Check LLM_MODEL_NAME in config.py."
+            )
+        elif "API key" in message or "401" in message or "403" in message:
+            friendly = "Gemini rejected the API key. Check GEMINI_API_KEY in your .env file."
+        else:
+            friendly = f"Could not get an answer from Gemini: {message[:200]}"
+        return {"answer": "", "sources": [], "error": friendly}
+
+    if not answer:
+        return {"answer": NOT_FOUND_MESSAGE, "sources": [], "error": None}
+
+    # If the model says the answer is not in the notes, show no sources.
+    if NOT_FOUND_MESSAGE.lower() in answer.lower():
+        return {"answer": NOT_FOUND_MESSAGE, "sources": [], "error": None}
+
+    return {"answer": answer, "sources": unique_sources(chunks), "error": None}
