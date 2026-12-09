@@ -54,3 +54,42 @@ CampusNotes AI solves this with Retrieval-Augmented Generation (RAG). It searche
 
 \- API key kept out of the code (`.env` locally, Streamlit secrets when deployed)
 
+## How RAG Works in This Project
+
+RAG stands for Retrieval-Augmented Generation. Instead of asking a language model to answer from memory, we first look up the relevant parts of your notes, then ask the model to answer using only those parts. It works like an open-book exam: find the right pages first, then write the answer.
+
+**When you upload PDFs (indexing):**
+
+1. The text is extracted from each PDF page by page, keeping the file name and page number.
+2. Each page is split into overlapping chunks of about 900 characters.
+3. Each chunk is converted into an embedding, a list of numbers that captures its meaning.
+4. The chunks, embeddings and page information are stored in ChromaDB on disk.
+
+**When you ask a question (answering):**
+
+1. Your question is converted into an embedding with the same model.
+2. ChromaDB finds the chunks whose meaning is closest to the question (semantic search).
+3. Those chunks and your question are sent to Gemini with strict instructions: use only this context, never invent facts, and reply "I could not find this information in the uploaded documents." if the answer is missing.
+4. The app shows the answer, the pages it cites, and the exact retrieved passages.
+
+## Architecture
+
+```mermaid
+flowchart TD
+    subgraph A["Indexing: when you upload PDFs"]
+        direction TB
+        A1["PDF upload"] --> A2["Extract text page by page"]
+        A2 --> A3["Split into overlapping chunks"]
+        A3 --> A4["Create embeddings (all-MiniLM-L6-v2)"]
+        A4 --> A5[("ChromaDB vector database")]
+    end
+    subgraph B["Answering: when you ask a question"]
+        direction TB
+        B1["User question"] --> B2["Embed the question"]
+        B2 --> B3["Semantic search: top-k chunks"]
+        B3 --> B4["Question + chunks sent to Gemini"]
+        B4 --> B5["Answer + sources + retrieved passages"]
+    end
+    A5 -.-> B3
+```
+
