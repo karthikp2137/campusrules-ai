@@ -45,6 +45,25 @@ def unique_sources(chunks: list[dict]) -> list[dict]:
         {"document_name": name, "page_number": page}
         for name, page in sorted(pairs)
     ]
+def cited_sources(answer: str, chunks: list[dict]) -> list[dict]:
+    """
+    Keep only the sources whose page number the answer actually mentions,
+    for example "(Source: notes.pdf, page 4)" or "pages 4, 7".
+    If no page numbers can be found in the answer, show all retrieved sources.
+    """
+    import re
+
+    cited_pages = set()
+    pattern = r"pages?\s*(\d+(?:\s*,?\s*(?:and|&)?\s*\d+)*)"
+    for match in re.finditer(pattern, answer, flags=re.IGNORECASE):
+        cited_pages.update(int(n) for n in re.findall(r"\d+", match.group(1)))
+
+    all_sources = unique_sources(chunks)
+    if not cited_pages:
+        return all_sources
+
+    matched = [s for s in all_sources if s["page_number"] in cited_pages]
+    return matched or all_sources
 
 
 def generate_answer(
@@ -110,4 +129,4 @@ def generate_answer(
     if NOT_FOUND_MESSAGE.lower() in answer.lower():
         return {"answer": NOT_FOUND_MESSAGE, "sources": [], "error": None}
 
-    return {"answer": answer, "sources": unique_sources(chunks), "error": None}
+    return {"answer": answer, "sources": cited_sources(answer, chunks), "error": None}
