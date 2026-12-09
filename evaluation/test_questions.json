@@ -1,0 +1,22 @@
+[
+  {"question": "What is a PN sequence?", "expected_answer": "A deterministic binary sequence that exhibits random-like properties.", "expected_document": "comm exp1.pdf", "expected_page": 3},
+  {"question": "How is a PN sequence generated?", "expected_answer": "Using a Linear Feedback Shift Register (LFSR) with a primitive polynomial.", "expected_document": "comm exp1.pdf", "expected_page": 3},
+  {"question": "What is the length of a maximal-length sequence for an LFSR of degree n?", "expected_answer": "2^n - 1", "expected_document": "comm exp1.pdf", "expected_page": 3},
+  {"question": "What is the problem statement of the experiment?", "expected_answer": "Design a 5-bit PN sequence generator using an LFSR, and generate, verify and analyse PN sequences, a Gold sequence, a lockout circuit and the autocorrelation.", "expected_document": "comm exp1.pdf", "expected_page": 2},
+  {"question": "Which components were used in the experiment?", "expected_answer": "IC7432 (OR gate), IC7486 (XOR gate), IC74164 (8-bit shift register), digital oscilloscope, function generator, breadboard, connecting wires, power supply.", "expected_document": "comm exp1.pdf", "expected_page": 2},
+  {"question": "Which ICs act as the OR gate and the XOR gate?", "expected_answer": "IC7432 is the OR gate and IC7486 is the XOR gate.", "expected_document": "comm exp1.pdf", "expected_page": 2},
+  {"question": "What is the title of the experiment?", "expected_answer": "Design of Pseudo-Noise (PN) sequences using Linear Feedback Shift Register (LFSR) and applications of PN sequences.", "expected_document": "comm exp1.pdf", "expected_page": 2},
+  {"question": "Which IC is the 8-bit shift register?", "expected_answer": "IC74164", "expected_document": "comm exp1.pdf", "expected_page": 2},
+  {"question": "What does the lock in condition mean?", "expected_answer": "Every flip-flop holds 0, and the NOR of the outputs ORed with the feedback logic feeds a 1 into the first flip-flop so the circuit leaves lock in.", "expected_document": "comm exp1.pdf", "expected_page": 4},
+  {"question": "What is the autocorrelation function?", "expected_answer": "A measure of similarity between a sequence and a time-shifted version of itself, used to find periodicity and randomness.", "expected_document": "comm exp1.pdf", "expected_page": 4},
+  {"question": "What is a primitive polynomial?", "expected_answer": "A special type of irreducible polynomial used in LFSRs to generate maximal-length PN sequences.", "expected_document": "comm exp1.pdf", "expected_page": 3},
+  {"question": "Which primitive polynomial generates PN sequence 2?", "expected_answer": "X^5 + X^2 + 1", "expected_document": "comm exp1.pdf", "expected_page": 3},
+  {"question": "From which flip-flop is the PN sequence output taken?", "expected_answer": "The fifth flip-flop.", "expected_document": "comm exp1.pdf", "expected_page": 3},
+  {"question": "How is a Gold sequence generated?", "expected_answer": "By XOR (modulo-2) of two preferred maximal-length PN sequences of the same length.", "expected_document": "comm exp1.pdf", "expected_page": 3},
+  {"question": "What is the ideal autocorrelation value at all other shifts for maximal-length sequences?", "expected_answer": "Ideally -1.", "expected_document": "comm exp1.pdf", "expected_page": 7},
+  {"question": "What did the experiment conclude in the inference?", "expected_answer": "Primitive polynomials generate maximal-length PN sequences using an LFSR, Gold sequences were generated, and the MATLAB simulation verified the theory.", "expected_document": "comm exp1.pdf", "expected_page": 8},
+  {"question": "What does the conclusion say about the objectives of the experiment?", "expected_answer": "The objectives were successfully achieved and the results matched the theory.", "expected_document": "comm exp1.pdf", "expected_page": 8},
+  {"question": "Which textbooks are listed in the references?", "expected_answer": "Proakis and Salehi, Digital Communications (5th ed.), and Sklar, Digital Communications (2nd ed.).", "expected_document": "comm exp1.pdf", "expected_page": 8},
+  {"question": "Which MATLAB function is used to plot the autocorrelation?", "expected_answer": "The stem function.", "expected_document": "comm exp1.pdf", "expected_page": 8},
+  {"question": "How does the MATLAB code convert the 0/1 sequence to +1/-1 values?", "expected_answer": "pn = 2*pn - 1;", "expected_document": "comm exp1.pdf", "expected_page": 7}
+]

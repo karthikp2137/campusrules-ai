@@ -1,0 +1,21 @@
+question,expected_document,expected_page,correct_page_in_top_k,rank_of_correct_page,retrieved_pages,top_score
+What is a PN sequence?,comm exp1.pdf,3,True,2,5; 3; 1; 8; 6,0.7305
+How is a PN sequence generated?,comm exp1.pdf,3,True,2,5; 3; 8; 1; 6,0.696
+What is the length of a maximal-length sequence for an LFSR of degree n?,comm exp1.pdf,3,True,1,3; 8; 3; 5; 3,0.415
+What is the problem statement of the experiment?,comm exp1.pdf,2,False,,1; 5; 4; 8; 6,0.1395
+Which components were used in the experiment?,comm exp1.pdf,2,False,,1; 8; 5; 3; 3,0.1588
+Which ICs act as the OR gate and the XOR gate?,comm exp1.pdf,2,True,1,2; 4; 5; 3; 3,0.2069
+What is the title of the experiment?,comm exp1.pdf,2,False,,1; 5; 6; 8; 3,0.1976
+Which IC is the 8-bit shift register?,comm exp1.pdf,2,True,1,2; 3; 3; 5; 7,0.3576
+What does the lock in condition mean?,comm exp1.pdf,4,True,1,4; 2; 1; 3; 5,0.5146
+What is the autocorrelation function?,comm exp1.pdf,4,True,1,4; 7; 6; 7; 8,0.5227
+What is a primitive polynomial?,comm exp1.pdf,3,True,1,3; 3; 8; 3; 5,0.5159
+Which primitive polynomial generates PN sequence 2?,comm exp1.pdf,3,True,1,3; 3; 3; 5; 8,0.6248
+From which flip-flop is the PN sequence output taken?,comm exp1.pdf,3,True,2,5; 3; 1; 6; 3,0.6498
+How is a Gold sequence generated?,comm exp1.pdf,3,True,1,3; 8; 6; 5; 3,0.6398
+What is the ideal autocorrelation value at all other shifts for maximal-length sequences?,comm exp1.pdf,7,True,2,8; 7; 3; 7; 6,0.4659
+What did the experiment conclude in the inference?,comm exp1.pdf,8,True,2,4; 8; 5; 6; 1,0.1295
+What does the conclusion say about the objectives of the experiment?,comm exp1.pdf,8,True,4,5; 4; 1; 8; 8,0.047
+Which textbooks are listed in the references?,comm exp1.pdf,8,True,1,8; 6; 4; 5; 3,0.0843
+Which MATLAB function is used to plot the autocorrelation?,comm exp1.pdf,8,True,5,7; 4; 6; 7; 8,0.4943
+How does the MATLAB code convert the 0/1 sequence to +1/-1 values?,comm exp1.pdf,7,True,1,7; 5; 6; 3; 2,0.4255
