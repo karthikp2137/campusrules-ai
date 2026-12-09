@@ -136,3 +136,35 @@ if question:
     }
     st.session_state.messages.append(assistant_message)
     render_message(assistant_message)
+
+# ---------------- Download chat history ----------------
+def chat_to_text(messages):
+    """Turn the chat into plain text for the download file."""
+    lines = ["CampusNotes AI - chat history", ""]
+    for m in messages:
+        if m["role"] == "user":
+            lines.append(f"Question: {m['content']}")
+            continue
+        if m.get("error"):
+            lines.append(f"Error: {m['error']}")
+        else:
+            lines.append(f"Answer:\n{m['content']}")
+            if m["sources"]:
+                cited = "; ".join(
+                    f"{s['document_name']}, page {s['page_number']}"
+                    for s in m["sources"]
+                )
+                lines.append(f"Sources: {cited}")
+        lines.extend(["", "-" * 40, ""])
+    return "\n".join(lines)
+
+
+if st.session_state.messages:
+    with st.sidebar:
+        st.divider()
+        st.download_button(
+            "Download chat history",
+            data=chat_to_text(st.session_state.messages),
+            file_name="campusnotes_chat.txt",
+            mime="text/plain",
+        )
