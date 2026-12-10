@@ -238,15 +238,23 @@ Notes for deployed apps:
 **Live demo:** _add your link here after deploying_
  
 ## Screenshots
- 
-_Screenshots will be added here._
- 
-<!--
-After taking screenshots, save them in the assets/ folder, remove the comment markers and edit the file names:
-![Answer with sources](assets/answer-with-sources.png)
-![Retrieved context](assets/retrieved-context.png)
--->
- 
+
+**Home screen:** the sidebar shows the stored PDFs and the chunk count.
+
+![Home screen](assets/home.png)
+
+**Answer with sources:** the answer cites the file name and page numbers.
+
+![Answer with sources](assets/answer.png)
+
+**Retrieved context:** the exact passages the answer was based on.
+
+![Retrieved context](assets/context.png)
+
+**Question not in the notes:** the app refuses instead of guessing.
+
+![Not found](assets/not-found.png)
+
 ## Limitations
  
 - **Text PDFs only.** Scanned PDFs (pictures of pages) contain no extractable text, so they are rejected with a clear message. There is no OCR.
