@@ -26,7 +26,7 @@ def load_questions(path=QUESTIONS_FILE) -> list[dict]:
         return json.load(file)
 
 
-def run_evaluation(top_k: int = 5) -> dict:
+def run_evaluation(top_k: int = config.TOP_K) -> dict:
     """
     Run every test question through the retriever.
 

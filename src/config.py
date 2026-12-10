@@ -32,7 +32,7 @@ CHUNK_SIZE = 600        # characters per chunk (brief says 800-1000)
 CHUNK_OVERLAP = 120     # characters shared between neighbouring chunks (150-200)
 
 # ---------- Retrieval settings ----------
-TOP_K = 5               # how many chunks we retrieve for each question
+TOP_K = 8               # how many chunks we retrieve for each question
 COLLECTION_NAME = "campusnotes"   # name of our collection inside ChromaDB
 
 # ---------- Model settings ----------
