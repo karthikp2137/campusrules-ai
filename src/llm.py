@@ -7,11 +7,13 @@ This is the "G" (Generation) in RAG.
 The system prompt forces Gemini to answer ONLY from the notes we give it.
 """
 
+import time
 from google import genai
 from google.genai import types
 
 from src import config
 
+MAX_RETRIES = 2  # extra tries when Gemini says 503 (busy)
 NOT_FOUND_MESSAGE = "I could not find this information in the uploaded documents."
 
 SYSTEM_PROMPT = f"""You are a helpful study assistant for college students.
@@ -110,14 +112,25 @@ def generate_answer(
 
     try:
         client = genai.Client(api_key=api_key)
-        response = client.models.generate_content(
-            model=config.LLM_MODEL_NAME,
-            contents=user_message,
-            config=types.GenerateContentConfig(
-                system_instruction=SYSTEM_PROMPT,
-                temperature=temperature,
-            ),
-        )
+        response = None
+        for attempt in range(MAX_RETRIES + 1):
+            try:
+                response = client.models.generate_content(
+                    model=config.LLM_MODEL_NAME,
+                    contents=user_message,
+                    config=types.GenerateContentConfig(
+                        system_instruction=SYSTEM_PROMPT,
+                        temperature=temperature,
+                    ),
+                )
+                break
+            except Exception as api_error:
+                text = str(api_error)
+                busy = "503" in text or "UNAVAILABLE" in text
+                if busy and attempt < MAX_RETRIES:
+                    time.sleep(2 * (attempt + 1))  # wait 2s, then 4s
+                    continue
+                raise
         answer = (response.text or "").strip()
     except Exception as error:
         message = str(error)
@@ -130,6 +143,8 @@ def generate_answer(
             )
         elif "API key" in message or "401" in message or "403" in message:
             friendly = "Gemini rejected the API key. Check GEMINI_API_KEY in your .env file."
+        elif "503" in message or "UNAVAILABLE" in message:
+            friendly = "Gemini is busy right now. Please try again in a few seconds."
         else:
             friendly = f"Could not get an answer from Gemini: {message[:200]}"
         return {"answer": "", "sources": [], "error": friendly}
