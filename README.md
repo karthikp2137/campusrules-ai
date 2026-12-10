@@ -235,7 +235,7 @@ Notes for deployed apps:
 - Storage on the free tier is not permanent, so uploaded PDFs and the database may be reset when the app restarts.
 - All visitors of one deployed app share the same database, so only upload non-private notes to a public demo.
  
-**Live demo:** _add your link here after deploying_
+**Live demo:** https://campusnotes-ai-gftmgyiupvkgknbbaltqzz.streamlit.app/
  
 ## Screenshots
 
