@@ -58,7 +58,9 @@ def run_evaluation(top_k: int = 5) -> dict:
                 "expected_page": item["expected_page"],
                 "correct_page_in_top_k": rank is not None,
                 "rank_of_correct_page": rank if rank is not None else "",
-                "retrieved_pages": "; ".join(str(c["page_number"]) for c in results),
+                "retrieved_pages": "; ".join(
+                    f"{c['document_name']} p{c['page_number']}" for c in results
+                ),
                 "top_score": results[0]["score"] if results else "",
             }
         )
