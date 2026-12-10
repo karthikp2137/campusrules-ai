@@ -41,7 +41,7 @@ RAG stands for Retrieval-Augmented Generation. Instead of asking a language mode
 **When you ask a question (answering):**
  
 1. Your question is converted into an embedding with the same model.
-2. ChromaDB finds the chunks whose meaning is closest to the question (semantic search).
+2. ChromaDB finds the chunks whose meaning is closest to the question (semantic search; the 8 closest by default).
 3. Those chunks and your question are sent to Gemini with strict instructions: use only this context, never invent facts, and reply "I could not find this information in the uploaded documents." if the answer is missing.
 4. The app shows the answer, the pages it cites, and the exact retrieved passages.
  
@@ -170,7 +170,7 @@ The app opens at `http://localhost:8501`. The first run downloads the embedding 
  
 ## Evaluation
  
-The project includes a script that measures retrieval accuracy: for each test question, does the correct page of the correct PDF appear among the top 5 retrieved chunks?
+The project includes a script that measures retrieval accuracy: for each test question, does the correct page of the correct PDF appear among the top 8 retrieved chunks?
  
 ```powershell
 python -m src.evaluation
@@ -179,26 +179,42 @@ python -m src.evaluation
 The questions live in `evaluation/test_questions.json`, and the per-question results are saved to `evaluation/evaluation_results.csv`. To evaluate your own notes, edit the questions file.
  
 ```text
-Retrieval accuracy = (questions where the correct page is in the top 5) / (total questions) x 100
+Retrieval accuracy = (questions where the correct page is in the top 8) / (total questions) x 100
 ```
  
-All runs below use the same 20 questions about one lab report (`comm exp1.pdf`).
- 
-| Documents stored | Chunk size / overlap | Chunks stored | Questions | Retrieval accuracy |
-|---|---|---|---|---|
-| 1 PDF | 900 / 180 | 13 | original | 17 / 20 = 85% |
-| 1 PDF | 500 / 100 | 23 | original | 15 / 20 = 75% |
-| 5 PDFs | 900 / 180 | 207 | original | 11 / 20 = 55% |
-| 5 PDFs | 900 / 180 | 207 | name the experiment | 15 / 20 = 75% |
-| 5 PDFs | 600 / 120 (current default) | 310 | name the experiment | 15 / 20 = 75% |
- 
+The first five rows use 20 questions about one lab report (`comm exp1.pdf`). The last two rows use the expanded set of 45 questions (those 20 plus 25 about the other four lab reports).
+
+| Documents stored | Chunk size / overlap | Chunks stored | Questions | Chunks checked | Retrieval accuracy |
+|---|---|---|---|---|---|
+| 1 PDF | 900 / 180 | 13 | 20, original | top 5 | 17 / 20 = 85% |
+| 1 PDF | 500 / 100 | 23 | 20, original | top 5 | 15 / 20 = 75% |
+| 5 PDFs | 900 / 180 | 207 | 20, original | top 5 | 11 / 20 = 55% |
+| 5 PDFs | 900 / 180 | 207 | 20, name the experiment | top 5 | 15 / 20 = 75% |
+| 5 PDFs | 600 / 120 | 310 | 20, name the experiment | top 5 | 15 / 20 = 75% |
+| 5 PDFs | 600 / 120 | 310 | 45 | top 5 | 33 / 45 = 73% |
+| 5 PDFs | 600 / 120 (current default) | 310 | 45 | top 8 (current default) | 39 / 45 = 87% |
+
+How accuracy changes with the number of chunks checked (45 questions, 5 PDFs stored):
+
+| Chunks checked | Top 3 | Top 5 | Top 8 | Top 10 | Top 15 |
+|---|---|---|---|---|---|
+| Correct page found | 28 / 45 (62%) | 33 / 45 (73%) | 39 / 45 (87%) | 40 / 45 (89%) | 42 / 45 (93%) |
+
+Results per PDF at top 8: `comm exp1.pdf` 16 / 20, `Delta_Modulation_Lab_Report.pdf` 4 / 6, `Expt5_QPSK_Lab_Report.pdf` 6 / 6, `exp3doc.pdf` 6 / 6, `rpexp2.pdf` 7 / 7.
+
 What the experiments showed:
- 
+
 - **More documents made retrieval harder.** The score fell from 85% to 55% when four more lab reports were added. Most of the extra misses were generic questions such as "What is the title of the experiment?", which every report can answer. Rewording eight such questions to name the PN sequence experiment fixed four of them.
-- **Five misses remain** (75%). Four are page 2 questions (problem statement, components, and two about the ICs), where pages from other labs outrank the correct page. The fifth is a question about the MATLAB `stem` function, whose code listing is split across pages 7 and 8. The cause of these misses has not been determined yet.
+- **Checking 8 chunks instead of 5 raised accuracy from 73% to 87%.** For each missed question I measured where the correct page ranked. Seven of the twelve misses at top 5 were near misses (rank 6 to 10), so retrieving a few more chunks caught them. Going from 8 to 10 added only one more question, so 8 is the default. The cost is that Gemini receives more text per question, and the sources list is filtered to the pages the answer cites so it stays short.
+- **Six misses remain at top 8.** Four are page 2 questions about `comm exp1.pdf` (problem statement, components, and the two IC questions), where pages from other labs outrank the correct page; the delta modulation conclusion (page 11) and a delta modulation MATLAB code question (page 17) are the other two. The missed pages are mostly short sections (problem statement, conclusion) or code listings. The exact cause has not been determined.
 - **Chunk size.** 500 / 100 scored lower than 900 / 180 on the single PDF. The embedding model reads at most 256 tokens per chunk, and with 900 / 180, 48 of 207 chunks (23%) were longer than that. With 600 / 120, 24 of 310 chunks (8%) are, so 600 / 120 is the default: it cuts that truncation without lowering accuracy on these questions.
-- **Caveats:** only 20 questions, all about one document, so each question moves the score by 5 points. The evaluation measures retrieval only, not the quality of the written answers.
- 
+- **Caveats:**
+  - 45 questions is still small, so each question moves the score by about 2 points.
+  - I chose 8 chunks after looking at how these same questions ranked, so the 87% is somewhat optimistic for new questions.
+  - Top 8 and top 5 are different measures (a wider net is an easier test), so the two scores should not be read as the same metric improving.
+  - The evaluation measures retrieval only, not the quality of the written answers.
+  - That the app replies "I could not find this information in the uploaded documents." to questions the notes cannot answer was checked by hand, not by this script.
+
 ## Deployment
  
 The app can be deployed for free on [Streamlit Community Cloud](https://streamlit.io/cloud):
@@ -238,9 +254,9 @@ After taking screenshots, save them in the assets/ folder, remove the comment ma
 - **Text only.** Diagrams, images and tables are not understood, and equations can come out of the PDF garbled.
 - **Answers can add small extras.** Despite the strict prompt, the model sometimes rephrases or elaborates slightly beyond the notes. Use **View retrieved context** to verify.
 - **Citations follow the model.** The sources list shows the pages the answer mentions; if the answer names no pages, all retrieved pages are shown.
-- **Retrieval can miss vague or ambiguous questions**, especially when several similar documents are stored (75% on the test set with 5 lab reports loaded).
+- **Retrieval can miss vague or ambiguous questions**, especially when several similar documents are stored (87% at top 8 on the 45-question test set with 5 lab reports loaded, 73% at top 5).
 - **Long chunks are partly invisible to search.** The embedding model reads only the first 256 tokens of a chunk, and text full of binary strings, equations or code uses many tokens, so some chunks are only partly searchable.
-- **Needs internet and an API key.** Gemini free-tier rate limits apply, and model names can be retired over time (this happened during development), in which case `LLM_MODEL_NAME` in `src/config.py` needs updating.
+- **Needs internet and an API key.** Gemini free-tier rate limits apply, temporary 503 "busy" errors are retried twice before an error is shown, and model names can be retired over time (this happened during development), in which case `LLM_MODEL_NAME` in `src/config.py` needs updating.
 - **One shared database.** All users of one running app see the same stored documents, and the chat history is lost when the page is refreshed.
  
 ## Future Improvements
