@@ -118,7 +118,7 @@ campusnotes-ai/
 **Windows (PowerShell):**
  
 ```powershell
-git clone https://github.com/YOUR-USERNAME/campusnotes-ai.git
+git clone https://github.com/karthikp2137/campusnotes-ai.git
 cd campusnotes-ai
 py -3.12 -m venv venv
 venv\Scripts\activate
@@ -128,7 +128,7 @@ python -m pip install -r requirements.txt
 **macOS / Linux:**
  
 ```bash
-git clone https://github.com/YOUR-USERNAME/campusnotes-ai.git
+git clone https://github.com/karthikp2137/campusnotes-ai.git
 cd campusnotes-ai
 python3.12 -m venv venv
 source venv/bin/activate
