@@ -62,7 +62,19 @@ def cited_sources(answer: str, chunks: list[dict]) -> list[dict]:
     if not cited_pages:
         return all_sources
 
-    matched = [s for s in all_sources if s["page_number"] in cited_pages]
+    # Documents whose file name appears in the answer (empty if none is named)
+    answer_lower = answer.lower()
+    named_docs = {
+        s["document_name"]
+        for s in all_sources
+        if s["document_name"].lower() in answer_lower
+    }
+
+    matched = [
+        s for s in all_sources
+        if s["page_number"] in cited_pages
+        and (not named_docs or s["document_name"] in named_docs)
+    ]
     return matched or all_sources
 
 
