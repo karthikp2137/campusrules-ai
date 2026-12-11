@@ -1,7 +1,7 @@
 """
 config.py
 ---------
-All settings for CampusNotes AI live here.
+All settings for CampusRules AI live here.
 Change a value here and the whole app uses the new value.
 """
 
@@ -15,7 +15,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 # ---------- Folder paths ----------
-# BASE_DIR = the main project folder (campusnotes-ai/)
+# BASE_DIR = the main project folder (campusrules-ai/)
 BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = BASE_DIR / "data"
 UPLOAD_DIR = DATA_DIR / "uploaded_pdfs"   # where uploaded PDFs are saved

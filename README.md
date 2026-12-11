@@ -84,7 +84,7 @@ The RAG pipeline is written in plain Python without a framework like LangChain, 
 ## Project Structure
  
 ```text
-campusnotes-ai/
+campusrules-ai/
 ├── app.py                      # Streamlit web interface
 ├── requirements.txt            # Python dependencies
 ├── README.md
@@ -122,8 +122,8 @@ campusnotes-ai/
 **Windows (PowerShell):**
  
 ```powershell
-git clone https://github.com/karthikp2137/campusnotes-ai.git
-cd campusnotes-ai
+git clone https://github.com/karthikp2137/campusrules-ai.git
+cd campusrules-ai
 py -3.12 -m venv venv
 venv\Scripts\activate
 python -m pip install -r requirements.txt
@@ -132,8 +132,8 @@ python -m pip install -r requirements.txt
 **macOS / Linux:**
  
 ```bash
-git clone https://github.com/karthikp2137/campusnotes-ai.git
-cd campusnotes-ai
+git clone https://github.com/karthikp2137/campusrules-ai.git
+cd campusrules-ai
 python3.12 -m venv venv
 source venv/bin/activate
 python -m pip install -r requirements.txt
