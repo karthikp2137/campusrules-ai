@@ -179,7 +179,7 @@ The project includes a script that measures retrieval accuracy: for each test qu
 python -m src.evaluation
 ```
  
-The questions live in `evaluation/test_questions.json`, and the per-question results are saved to `evaluation/evaluation_results.csv`. To evaluate your own documents, edit the questions file. The current file holds 27 questions about three IIT Kharagpur rulebooks; `evaluation/test_questions_labs.json` keeps the earlier 45-question set about lab reports, which the results below describe.
+The questions live in `evaluation/test_questions.json`, and the per-question results are saved to `evaluation/evaluation_results.csv`. To evaluate your own documents, edit the questions file. The current file holds 27 questions about three IIT Kharagpur rulebooks; `evaluation/test_questions_labs.json` keeps the earlier 45-question set about lab reports.
 
 A second script checks the refusal rule: `python -m src.refusal_check` asks the questions in `evaluation/not_found_questions.json` (topics the documents do not cover, such as a mess menu or a Wi-Fi password) and reports how many the app correctly refuses.
  
@@ -187,6 +187,39 @@ A second script checks the refusal rule: `python -m src.refusal_check` asks the 
 Retrieval accuracy = (questions where the correct page is in the top 8) / (total questions) x 100
 ```
  
+### Policy questions (current results)
+
+Measured with chunk size 600 / overlap 120 and the top 8 chunks, with all three PDFs (990 chunks) in the database:
+
+| PDF | Pages | Chunks stored | Questions | Correct page in top 8 |
+|---|---|---|---|---|
+| `SYGNUS-JUNE2026-STUDENTCOPY15-48.pdf` | 34 | 408 | 10 | 10 / 10 |
+| `regulation_UG_corrected.pdf` | 69 | 490 | 7 | 7 / 7 |
+| `UGAdmManual2024.pdf` | 32 | 92 | 10 | 7 / 10 |
+| **Total** | **135** | **990** | **27** | **24 / 27 = 88.9%** |
+
+**Refusal check:** 6 / 6 questions that the documents do not cover were correctly refused, with no Gemini errors (one run).
+
+**Remaining misses:** all three are about `UGAdmManual2024.pdf`.
+
+| Question | Correct page | Rank of the correct page |
+|---|---|---|
+| When did classes begin for first-year UG students admitted in 2024? | 10 | 9 |
+| Which email address can first-year students contact for the Admission and Registration Unit? | 10 | 10 |
+| What must a new student do with the printed ERP profile before submitting it to the Registration desk? | 25 | 23 |
+
+The first two are near misses, just outside the top 8. The cause of the misses has not been determined.
+
+Caveats:
+
+- 27 questions is a small set: each question moves the score by almost 4 points. Six refusal questions is smaller still.
+- The accuracy figure covers retrieval only, not the quality of the written answers.
+- The questions are tied to exact file names and page numbers. A different edition of the SYGNUS PDF has other page numbers and lacks some of the answers, so its questions fail even when the search works.
+
+### Earlier results: lab reports (history)
+
+These results are from when the app was used on lab reports. They use different documents and questions, so they should not be compared directly with the policy score above.
+
 The first five rows use 20 questions about one lab report (`comm exp1.pdf`). The last two rows use the expanded set of 45 questions (those 20 plus 25 about the other four lab reports).
 
 | Documents stored | Chunk size / overlap | Chunks stored | Questions | Chunks checked | Retrieval accuracy |
@@ -218,7 +251,7 @@ What the experiments showed:
   - I chose 8 chunks after looking at how these same questions ranked, so the 87% is somewhat optimistic for new questions.
   - Top 8 and top 5 are different measures (a wider net is an easier test), so the two scores should not be read as the same metric improving.
   - The evaluation measures retrieval only, not the quality of the written answers.
-  - That the app replies "I could not find this information in the uploaded documents." to questions the notes cannot answer was checked by hand, not by this script.
+  - That the app replies "I could not find this information in the uploaded documents." to questions the notes cannot answer was checked by hand for the lab reports, not by a script.
 
 ## Deployment
  
