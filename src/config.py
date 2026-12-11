@@ -33,6 +33,7 @@ CHUNK_OVERLAP = 120     # characters shared between neighbouring chunks (150-200
 
 # ---------- Retrieval settings ----------
 TOP_K = 8               # how many chunks we retrieve for each question
+NEIGHBOUR_CHARS = 300   # extra characters sent to Gemini on each side of a chunk (0 = off)
 COLLECTION_NAME = "campusnotes"   # name of our collection inside ChromaDB
 
 # ---------- Model settings ----------

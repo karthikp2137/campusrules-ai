@@ -12,6 +12,7 @@ The Streamlit interface only needs to call these functions.
 from src import config
 from src import vector_store
 from src.chunker import chunk_pages
+from src.context import add_neighbour_text
 from src.embeddings import embed_chunks
 from src.llm import NOT_FOUND_MESSAGE, generate_answer
 from src.pdf_processor import PDFProcessingError, extract_pages_from_bytes
@@ -66,7 +67,8 @@ def ask(
     Returns a dict:
         answer           - the answer text
         sources          - [{"document_name", "page_number"}, ...]
-        retrieved_chunks - the exact passages sent to Gemini
+        retrieved_chunks - the passages the search found (Gemini also gets a
+                           little neighbouring text, see context.py)
         found            - True if a real answer was found
         error            - an error message, or None
     """
@@ -89,10 +91,11 @@ def ask(
 
     try:
         chunks = retrieve(question, top_k)
+        passages = add_neighbour_text(chunks)
     except Exception as error:
         return reply(error=f"Search failed: {error}")
 
-    result = generate_answer(question, chunks, temperature)
+    result = generate_answer(question, passages, temperature)
 
     if result["error"]:
         return reply(error=result["error"], chunks=chunks)

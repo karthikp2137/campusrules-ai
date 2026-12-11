@@ -18,7 +18,7 @@ CampusRules AI solves this with Retrieval-Augmented Generation (RAG). It searche
 - Semantic search that works even with spelling mistakes
 - Answers written by Gemini using only the retrieved passages
 - Citations: source file name and page numbers for every answer
-- Expandable "View retrieved context" section showing the exact passages used
+- Expandable "View retrieved context" section showing the passages the search found
 - Clear refusal: "I could not find this information in the uploaded documents."
 - Chat history during the session, with Clear chat and Clear database buttons
 - Adjustable settings: number of retrieved chunks and answer temperature
@@ -42,7 +42,7 @@ RAG stands for Retrieval-Augmented Generation. Instead of asking a language mode
  
 1. Your question is converted into an embedding with the same model.
 2. ChromaDB finds the chunks whose meaning is closest to the question (semantic search; the 8 closest by default).
-3. Those chunks and your question are sent to Gemini with strict instructions: use only this context, never invent facts, and reply "I could not find this information in the uploaded documents." if the answer is missing.
+3. Those chunks, with up to 300 characters of neighbouring text from the same page on each side (so section headings are not lost), and your question are sent to Gemini with strict instructions: use only this context, never invent facts, and reply "I could not find this information in the uploaded documents." if the answer is missing.
 4. The app shows the answer, the pages it cites, and the exact retrieved passages.
  
 ## Architecture
@@ -100,6 +100,7 @@ campusnotes-ai/
 │   ├── embeddings.py           # Turn text into embeddings
 │   ├── vector_store.py         # ChromaDB storage and search
 │   ├── retriever.py            # Find the best chunks for a question
+│   ├── context.py              # Adds neighbouring text before asking Gemini
 │   ├── llm.py                  # Gemini prompt, answer and citations
 │   ├── rag_pipeline.py         # Connects all the steps for the app
 │   ├── evaluation.py           # Measures retrieval accuracy
@@ -198,7 +199,7 @@ Measured with chunk size 600 / overlap 120 and the top 8 chunks, with all three 
 | `UGAdmManual2024.pdf` | 32 | 92 | 10 | 7 / 10 |
 | **Total** | **135** | **990** | **27** | **24 / 27 = 88.9%** |
 
-**Refusal check:** 6 / 6 questions that the documents do not cover were correctly refused, with no Gemini errors (one run).
+**Refusal check:** 6 / 6 questions that the documents do not cover were correctly refused (each asked once; the sixth was run separately). An earlier question about campus parking was replaced with one about canteen hours, because the admission manual does contain a vehicle rule.
 
 **Remaining misses:** all three are about `UGAdmManual2024.pdf`.
 
@@ -297,6 +298,7 @@ Notes for deployed apps:
  
 - **Text PDFs only.** Scanned PDFs (pictures of pages) contain no extractable text, so they are rejected with a clear message. There is no OCR.
 - **No conversation memory.** Each question is answered on its own, so follow-ups like "explain that more" do not work.
+- **Answers can be incomplete.** The model sees only the retrieved passages. For example, "How many credits can a student register for in a semester?" now correctly says that the 24 and 21/23 credit limits are for academically weak students, but it does not mention the separate rules for other students on pages 27-28 of the UG regulations.
 - **Text only.** Diagrams, images and tables are not understood, and equations can come out of the PDF garbled.
 - **Answers can add small extras.** Despite the strict prompt, the model sometimes rephrases or elaborates slightly beyond the documents. Use **View retrieved context** to verify.
 - **Rules documents can be outdated or overlap.** A rulebook from one year and a circular from another may state different limits. The prompt tells the model to flag disagreements, but it cannot know which document is current, so check the official source.

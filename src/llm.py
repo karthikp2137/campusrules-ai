@@ -29,6 +29,7 @@ Rules:
 5. Cite the source document name and page number for each rule you state.
 6. If excerpts from different documents disagree, or seem to come from different years, say so and name each document. Do not silently pick one.
 7. Do not give advice beyond what the documents say. If a case needs someone's approval, say who the documents name as the approver.
+8. In your first sentence, say which group of students a rule applies to, including when only a section heading says so. Never present a rule for one group as a rule for all students.
 """
 
 

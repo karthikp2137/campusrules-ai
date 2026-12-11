@@ -107,6 +107,21 @@ def search(query_embedding: list[float], top_k: int = config.TOP_K) -> list[dict
     return found
 
 
+def get_chunks(chunk_ids: list[str]) -> dict[str, dict]:
+    """Look up chunks by ID. IDs that do not exist are simply left out."""
+    if not chunk_ids:
+        return {}
+    data = get_collection().get(ids=chunk_ids, include=["documents", "metadatas"])
+    return {
+        chunk_id: {
+            "text": text,
+            "document_name": meta["document_name"],
+            "page_number": meta["page_number"],
+        }
+        for chunk_id, text, meta in zip(data["ids"], data["documents"], data["metadatas"])
+    }
+
+
 def count_chunks() -> int:
     """How many chunks are stored right now."""
     return get_collection().count()
