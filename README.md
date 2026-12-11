@@ -104,12 +104,14 @@ campusrules-ai/
 │   ├── llm.py                  # Gemini prompt, answer and citations
 │   ├── rag_pipeline.py         # Connects all the steps for the app
 │   ├── evaluation.py           # Measures retrieval accuracy
-│   └── refusal_check.py        # Checks the app refuses unanswerable questions
+│   ├── refusal_check.py        # Checks the app refuses unanswerable questions
+│   └── chunking_experiment.py  # Compares ways of cutting PDFs into chunks
 ├── evaluation/
 │   ├── test_questions.json     # Policy test questions with expected pages
 │   ├── test_questions_labs.json # Earlier lab-report test questions
 │   ├── not_found_questions.json # Questions the documents cannot answer
-│   └── evaluation_results.csv  # Results of the last evaluation run
+│   ├── evaluation_results.csv  # Results of the last evaluation run
+│   └── chunking_results.csv    # Results of the chunking comparison
 └── data/                       # Created at runtime, not committed to Git
     ├── uploaded_pdfs/          # Copies of your uploaded PDFs
     └── chroma_db/              # The vector database
@@ -216,6 +218,33 @@ Caveats:
 - 27 questions is a small set: each question moves the score by almost 4 points. Six refusal questions is smaller still.
 - The accuracy figure covers retrieval only, not the quality of the written answers.
 - The questions are tied to exact file names and page numbers. A different edition of the SYGNUS PDF has other page numbers and lacks some of the answers, so its questions fail even when the search works.
+
+### Chunking comparison
+
+I compared six ways of cutting the PDFs into chunks, using the same 27 policy questions and the same three PDFs. A hit means that the expected page of the expected PDF is in the results.
+
+| Method | Chunks | Average length (characters) | Top 1 | Top 3 | Top 5 | Top 8 |
+|---|---|---|---|---|---|---|
+| Fixed 600 / 120 (current default) | 990 | 494 | 21 / 27 (77.8%) | 23 / 27 (85.2%) | 24 / 27 (88.9%) | 24 / 27 (88.9%) |
+| Fixed 300 / 60 | 2005 | 248 | 21 / 27 (77.8%) | 23 / 27 (85.2%) | 24 / 27 (88.9%) | 25 / 27 (92.6%) |
+| Fixed 900 / 180 | 675 | 717 | 19 / 27 (70.4%) | 24 / 27 (88.9%) | 26 / 27 (96.3%) | 26 / 27 (96.3%) |
+| Sentence-based (up to about 600) | 845 | 458 | 20 / 27 (74.1%) | 23 / 27 (85.2%) | 24 / 27 (88.9%) | 25 / 27 (92.6%) |
+| Paragraph / heading-based | 914 | 423 | 21 / 27 (77.8%) | 25 / 27 (92.6%) | 25 / 27 (92.6%) | 25 / 27 (92.6%) |
+| One chunk per page | 135 | 2873 | 16 / 27 (59.3%) | 21 / 27 (77.8%) | 23 / 27 (85.2%) | 24 / 27 (88.9%) |
+
+**I kept fixed 600 / 120, because no method clearly beat it.** The best gain was 2 questions out of 27, which is within chance, so this test does not pick a winner.
+
+- **Fixed 900 / 180** had the best top 8 score but a worse top 1 score than the default, and its top 8 chunks send about 45% more text to Gemini.
+- **Paragraph / heading-based** looked promising: it had the best top 3 score, and its top 8 chunks hold about 25% less text than the default.
+- **One chunk per page** did worst: it was lowest at top 1, 3 and 5, and only tied with the default at top 8 while sending about six times more text.
+- **Every method missed the printed ERP profile question** at top 8, so changing the chunking alone does not fix it.
+- **A hit only shows that the right page was found**, not that the chunk contained the answer or that the written answer was correct.
+
+The code is in `src/chunking_experiment.py` and the table is saved to `evaluation/chunking_results.csv`. The script needs the three PDFs in `data/uploaded_pdfs`. It uses temporary in-memory indexes, so it does not change the app's database, and it does not use Gemini. Run it with:
+
+```powershell
+python -m src.chunking_experiment
+```
 
 ### Earlier results: lab reports (history)
 
