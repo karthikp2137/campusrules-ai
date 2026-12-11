@@ -1,0 +1,7 @@
+method,chunks,avg_chunk_chars,hits_top_1,hit_rate_top_1_percent,hits_top_3,hit_rate_top_3_percent,hits_top_5,hit_rate_top_5_percent,hits_top_8,hit_rate_top_8_percent,avg_chars_in_top_8,chunks_too_long_for_model_percent
+Fixed 600/120 (baseline),990,494,21/27,77.8,23/27,85.2,24/27,88.9,24/27,88.9,3984,0.6
+Fixed 300/60,2005,248,21/27,77.8,23/27,85.2,24/27,88.9,25/27,92.6,1967,0.0
+Fixed 900/180,675,717,19/27,70.4,24/27,88.9,26/27,96.3,26/27,96.3,5791,14.1
+Sentence-based (~600),845,458,20/27,74.1,23/27,85.2,24/27,88.9,25/27,92.6,3852,0.6
+Paragraph/heading-based,914,423,21/27,77.8,25/27,92.6,25/27,92.6,25/27,92.6,3011,6.6
+One chunk per page,135,2873,16/27,59.3,21/27,77.8,23/27,85.2,24/27,88.9,23759,85.2
