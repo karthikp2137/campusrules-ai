@@ -275,22 +275,24 @@ Notes for deployed apps:
 - All visitors of one deployed app share the same database, so only upload public documents to a public demo.
  
 **Live demo:** https://campusnotes-ai-gftmgyiupvkgknbbaltqzz.streamlit.app/
+
+> **Note:** the free demo may be asleep and take 1 to 3 minutes to wake up. It also shares a free Gemini quota of about 20 questions a day, so it may stop answering for a while.
  
 ## Screenshots
 
-**Home screen:** the sidebar shows the stored PDFs and the chunk count.
+**Home screen:** upload rulebook PDFs in the sidebar and type a question in the box at the bottom.
 
 ![Home screen](assets/home.png)
 
-**Answer with sources:** the answer cites the file name and page numbers.
+**Answer with sources:** a question about Double Major credits, with the PDF name and page number cited for each rule.
 
 ![Answer with sources](assets/answer.png)
 
-**Retrieved context:** the exact passages the answer was based on.
+**Retrieved context:** the passages the search found on page 4 of the PDF, each with its similarity score.
 
 ![Retrieved context](assets/context.png)
 
-**Question not in the notes:** the app refuses instead of guessing.
+**Question not in the documents:** asked about canteen opening hours, the app says it could not find the information instead of guessing.
 
 ![Not found](assets/not-found.png)
 
