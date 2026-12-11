@@ -61,7 +61,7 @@ def ask(
     temperature: float = config.LLM_TEMPERATURE,
 ) -> dict:
     """
-    Answer a question using only the stored notes.
+    Answer a question using only the stored documents.
 
     Returns a dict:
         answer           - the answer text

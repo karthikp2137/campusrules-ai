@@ -1,7 +1,7 @@
 """
 app.py
 ------
-The CampusNotes AI web interface (built with Streamlit).
+The CampusRules AI web interface (built with Streamlit).
 Run it with:  python -m streamlit run app.py
 """
 
@@ -10,12 +10,12 @@ import streamlit as st
 from src import config, rag_pipeline, vector_store
 
 # Must be the first Streamlit command in the script
-st.set_page_config(page_title="CampusNotes AI", page_icon="📚", layout="centered")
+st.set_page_config(page_title="CampusRules AI", page_icon="📜", layout="centered")
 
 # ---------------- Sidebar ----------------
 with st.sidebar:
-    st.title("📚 CampusNotes AI")
-    st.write("Ask questions from your college PDF notes.")
+    st.title("📜 CampusRules AI")
+    st.write("Ask questions about college rules and policies, answered from the official PDFs you upload.")
 
     # API status indicator
     if config.get_api_key():
@@ -26,14 +26,14 @@ with st.sidebar:
     st.divider()
 
     uploaded_files = st.file_uploader(
-        "Upload PDF notes", type="pdf", accept_multiple_files=True
+        "Upload rulebook PDFs", type="pdf", accept_multiple_files=True
     )
 
     if st.button("Process PDFs", type="primary"):
         if not uploaded_files:
             st.warning("Please upload at least one PDF first.")
         else:
-            with st.spinner("Reading and indexing your PDFs..."):
+            with st.spinner("Reading and indexing the documents..."):
                 result = rag_pipeline.process_uploaded_files(uploaded_files)
             for item in result["processed"]:
                 st.success(
@@ -74,7 +74,11 @@ with st.sidebar:
         st.info("No documents yet.")
 
 # ---------------- Main area ----------------
-st.header("Ask your notes")
+st.header("Ask the rulebook")
+st.caption(
+    "Answers come only from the documents in the sidebar, with the file name and page shown. "
+    "Rules change, so confirm anything important with the official source."
+)
 # ---------------- Chat ----------------
 # st.session_state remembers things between re-runs (the chat history lives here)
 if "messages" not in st.session_state:
@@ -95,7 +99,7 @@ def render_message(message):
         st.markdown(message["content"])
 
         if not message["found"]:
-            st.warning("No relevant information was found in your uploaded documents.")
+            st.warning("No relevant information was found in the uploaded documents.")
             return
 
         st.markdown("**Sources:**")
@@ -116,14 +120,14 @@ for message in st.session_state.messages:
     render_message(message)
 
 # The question box
-question = st.chat_input("Ask a question about your notes...")
+question = st.chat_input("Ask a question about the rules...")
 
 if question:
     user_message = {"role": "user", "content": question}
     st.session_state.messages.append(user_message)
     render_message(user_message)
 
-    with st.spinner("Searching your notes..."):
+    with st.spinner("Searching the documents..."):
         result = rag_pipeline.ask(question, top_k=top_k, temperature=temperature)
 
     assistant_message = {
@@ -140,7 +144,7 @@ if question:
 # ---------------- Download chat history ----------------
 def chat_to_text(messages):
     """Turn the chat into plain text for the download file."""
-    lines = ["CampusNotes AI - chat history", ""]
+    lines = ["CampusRules AI - chat history", ""]
     for m in messages:
         if m["role"] == "user":
             lines.append(f"Question: {m['content']}")
@@ -165,6 +169,6 @@ if st.session_state.messages:
         st.download_button(
             "Download chat history",
             data=chat_to_text(st.session_state.messages),
-            file_name="campusnotes_chat.txt",
+            file_name="campusrules_chat.txt",
             mime="text/plain",
         )

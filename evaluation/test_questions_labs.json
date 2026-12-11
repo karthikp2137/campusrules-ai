@@ -1,0 +1,272 @@
+[
+  {
+    "question": "What is a PN sequence?",
+    "expected_answer": "A deterministic binary sequence that exhibits random-like properties.",
+    "expected_document": "comm exp1.pdf",
+    "expected_page": 3
+  },
+  {
+    "question": "How is a PN sequence generated?",
+    "expected_answer": "Using a Linear Feedback Shift Register (LFSR) with a primitive polynomial.",
+    "expected_document": "comm exp1.pdf",
+    "expected_page": 3
+  },
+  {
+    "question": "What is the length of a maximal-length sequence for an LFSR of degree n?",
+    "expected_answer": "2^n - 1",
+    "expected_document": "comm exp1.pdf",
+    "expected_page": 3
+  },
+  {
+    "question": "What is the problem statement of the PN sequence experiment?",
+    "expected_answer": "Design a 5-bit PN sequence generator using an LFSR, and generate, verify and analyse PN sequences, a Gold sequence, a lockout circuit and the autocorrelation.",
+    "expected_document": "comm exp1.pdf",
+    "expected_page": 2
+  },
+  {
+    "question": "Which components were used in the PN sequence generator experiment?",
+    "expected_answer": "IC7432 (OR gate), IC7486 (XOR gate), IC74164 (8-bit shift register), digital oscilloscope, function generator, breadboard, connecting wires, power supply.",
+    "expected_document": "comm exp1.pdf",
+    "expected_page": 2
+  },
+  {
+    "question": "In the PN sequence experiment, which ICs act as the OR gate and the XOR gate?",
+    "expected_answer": "IC7432 is the OR gate and IC7486 is the XOR gate.",
+    "expected_document": "comm exp1.pdf",
+    "expected_page": 2
+  },
+  {
+    "question": "What is the title of the experiment on Pseudo-Noise sequences using an LFSR?",
+    "expected_answer": "Design of Pseudo-Noise (PN) sequences using Linear Feedback Shift Register (LFSR) and applications of PN sequences.",
+    "expected_document": "comm exp1.pdf",
+    "expected_page": 2
+  },
+  {
+    "question": "In the PN sequence experiment, which IC is the 8-bit shift register?",
+    "expected_answer": "IC74164",
+    "expected_document": "comm exp1.pdf",
+    "expected_page": 2
+  },
+  {
+    "question": "What does the lock in condition mean?",
+    "expected_answer": "Every flip-flop holds 0, and the NOR of the outputs ORed with the feedback logic feeds a 1 into the first flip-flop so the circuit leaves lock in.",
+    "expected_document": "comm exp1.pdf",
+    "expected_page": 4
+  },
+  {
+    "question": "What is the autocorrelation function?",
+    "expected_answer": "A measure of similarity between a sequence and a time-shifted version of itself, used to find periodicity and randomness.",
+    "expected_document": "comm exp1.pdf",
+    "expected_page": 4
+  },
+  {
+    "question": "What is a primitive polynomial?",
+    "expected_answer": "A special type of irreducible polynomial used in LFSRs to generate maximal-length PN sequences.",
+    "expected_document": "comm exp1.pdf",
+    "expected_page": 3
+  },
+  {
+    "question": "Which primitive polynomial generates PN sequence 2?",
+    "expected_answer": "X^5 + X^2 + 1",
+    "expected_document": "comm exp1.pdf",
+    "expected_page": 3
+  },
+  {
+    "question": "From which flip-flop is the PN sequence output taken?",
+    "expected_answer": "The fifth flip-flop.",
+    "expected_document": "comm exp1.pdf",
+    "expected_page": 3
+  },
+  {
+    "question": "How is a Gold sequence generated?",
+    "expected_answer": "By XOR (modulo-2) of two preferred maximal-length PN sequences of the same length.",
+    "expected_document": "comm exp1.pdf",
+    "expected_page": 3
+  },
+  {
+    "question": "What is the ideal autocorrelation value at all other shifts for maximal-length sequences?",
+    "expected_answer": "Ideally -1.",
+    "expected_document": "comm exp1.pdf",
+    "expected_page": 7
+  },
+  {
+    "question": "What did the PN sequence experiment conclude in the inference?",
+    "expected_answer": "Primitive polynomials generate maximal-length PN sequences using an LFSR, Gold sequences were generated, and the MATLAB simulation verified the theory.",
+    "expected_document": "comm exp1.pdf",
+    "expected_page": 8
+  },
+  {
+    "question": "What does the conclusion of the PN sequence experiment say about its objectives?",
+    "expected_answer": "The objectives were successfully achieved and the results matched the theory.",
+    "expected_document": "comm exp1.pdf",
+    "expected_page": 8
+  },
+  {
+    "question": "Which textbooks are listed in the references of the PN sequence experiment?",
+    "expected_answer": "Proakis and Salehi, Digital Communications (5th ed.), and Sklar, Digital Communications (2nd ed.).",
+    "expected_document": "comm exp1.pdf",
+    "expected_page": 8
+  },
+  {
+    "question": "Which MATLAB function is used to plot the autocorrelation?",
+    "expected_answer": "The stem function.",
+    "expected_document": "comm exp1.pdf",
+    "expected_page": 8
+  },
+  {
+    "question": "How does the MATLAB code convert the 0/1 sequence to +1/-1 values?",
+    "expected_answer": "pn = 2*pn - 1;",
+    "expected_document": "comm exp1.pdf",
+    "expected_page": 7
+  },
+  {
+    "question": "What is delta modulation?",
+    "expected_answer": "A simplified form of DPCM in which only the difference between consecutive samples is encoded, using one bit per sample.",
+    "expected_document": "Delta_Modulation_Lab_Report.pdf",
+    "expected_page": 3
+  },
+  {
+    "question": "What is the problem statement of the delta modulation experiment?",
+    "expected_answer": "Design and implement a delta modulator and demodulator, and study how step size and oversampling rate affect slope-overload distortion and granular noise.",
+    "expected_document": "Delta_Modulation_Lab_Report.pdf",
+    "expected_page": 2
+  },
+  {
+    "question": "What step size and sampling clock frequency were used in the delta modulation circuit design?",
+    "expected_answer": "A step size of about 33.3 mV with a sampling clock of 100 kHz (15 kOhm and 0.1 uF integrator).",
+    "expected_document": "Delta_Modulation_Lab_Report.pdf",
+    "expected_page": 6
+  },
+  {
+    "question": "In the delta modulation experiment, what happened when the step size was reduced below the slope-overload limit?",
+    "expected_answer": "The staircase approximation lagged behind rapid transitions of the message, producing slope-overload distortion.",
+    "expected_document": "Delta_Modulation_Lab_Report.pdf",
+    "expected_page": 10
+  },
+  {
+    "question": "What is the conclusion of the delta modulation experiment?",
+    "expected_answer": "A delta modulator and demodulator were built and tested, confirming the trade-off between slope-overload distortion and granular noise and the need for a high oversampling rate.",
+    "expected_document": "Delta_Modulation_Lab_Report.pdf",
+    "expected_page": 11
+  },
+  {
+    "question": "How does the delta modulation MATLAB code remove the DC offset when computing the output SNR?",
+    "expected_answer": "It subtracts the mean of the reconstructed signal (y = y - mean(y)) before fitting the best gain.",
+    "expected_document": "Delta_Modulation_Lab_Report.pdf",
+    "expected_page": 17
+  },
+  {
+    "question": "What is QPSK and how many bits does each symbol carry?",
+    "expected_answer": "An M-ary (M = 4) phase shift keying scheme where the carrier takes one of four phases, so each symbol carries two bits (a dibit).",
+    "expected_document": "Expt5_QPSK_Lab_Report.pdf",
+    "expected_page": 3
+  },
+  {
+    "question": "What is the problem statement of the QPSK modulation and demodulation experiment?",
+    "expected_answer": "Design and implement a QPSK link where a maximal-length PN sequence is modulated onto a carrier and recovered by a coherent demodulator.",
+    "expected_document": "Expt5_QPSK_Lab_Report.pdf",
+    "expected_page": 2
+  },
+  {
+    "question": "In the QPSK experiment, which polar levels dI and dQ correspond to the dibit pair 0 1?",
+    "expected_answer": "dI = -1 and dQ = +1, which gives a carrier phase of 135 degrees.",
+    "expected_document": "Expt5_QPSK_Lab_Report.pdf",
+    "expected_page": 4
+  },
+  {
+    "question": "What is the conclusion of the QPSK experiment?",
+    "expected_answer": "A QPSK modulator and coherent demodulator were designed and verified; the four phases matched theory, and QPSK halves the bandwidth of BPSK with the same bit-error probability.",
+    "expected_document": "Expt5_QPSK_Lab_Report.pdf",
+    "expected_page": 18
+  },
+  {
+    "question": "What initial seed state does the QPSK MATLAB script use for the LFSR?",
+    "expected_answer": "state = [1 0 0 1 1]",
+    "expected_document": "Expt5_QPSK_Lab_Report.pdf",
+    "expected_page": 20
+  },
+  {
+    "question": "How does the QPSK MATLAB script compute the theoretical bit error probability?",
+    "expected_answer": "Pb_theo = 0.5 * erfc(sqrt(EbN0_lin))",
+    "expected_document": "Expt5_QPSK_Lab_Report.pdf",
+    "expected_page": 21
+  },
+  {
+    "question": "What is the problem statement of the BPSK experiment?",
+    "expected_answer": "Using the PN sequence as data, design a BPSK modulator and demodulator, demodulate in MATLAB, and test with Gaussian noise at three variances.",
+    "expected_document": "exp3doc.pdf",
+    "expected_page": 2
+  },
+  {
+    "question": "What are the advantages of BPSK?",
+    "expected_answer": "High noise immunity, low bit error rate, efficient power utilization and simple implementation.",
+    "expected_document": "exp3doc.pdf",
+    "expected_page": 4
+  },
+  {
+    "question": "How does the BPSK modulator circuit generate the 180 degree phase-shifted carrier?",
+    "expected_answer": "An op-amp with equal 10 kOhm input and feedback resistors works as a unity-gain inverting amplifier and inverts the carrier.",
+    "expected_document": "exp3doc.pdf",
+    "expected_page": 5
+  },
+  {
+    "question": "What is the cutoff frequency of the low-pass filter in the BPSK demodulator?",
+    "expected_answer": "About 723 Hz (10 kOhm and 22 nF).",
+    "expected_document": "exp3doc.pdf",
+    "expected_page": 6
+  },
+  {
+    "question": "How many bit errors did the BPSK noise simulation give for noise variances 0.05 and 0.25?",
+    "expected_answer": "24 errors for variance 0.05 and 54 errors for variance 0.25.",
+    "expected_document": "exp3doc.pdf",
+    "expected_page": 10
+  },
+  {
+    "question": "What is the conclusion of the BPSK experiment?",
+    "expected_answer": "The BPSK modulator and demodulator were implemented and recovered the PN data; with Gaussian noise the error grew with noise variance.",
+    "expected_document": "exp3doc.pdf",
+    "expected_page": 10
+  },
+  {
+    "question": "What is the aim and scope of the line coding experiment?",
+    "expected_answer": "Design hardware for Unipolar RZ, Manchester and AMI line coding, simulate MLT-3 in MATLAB, and plot exported oscilloscope data.",
+    "expected_document": "rpexp2.pdf",
+    "expected_page": 2
+  },
+  {
+    "question": "What are the state equations of the AMI line code?",
+    "expected_answer": "The state updates as s(k+1) = s(k) * (-1)^b(k), and the output is a(k) = V0 * b(k) * s(k+1).",
+    "expected_document": "rpexp2.pdf",
+    "expected_page": 4
+  },
+  {
+    "question": "What are the states and output levels of MLT-3 in the line coding experiment?",
+    "expected_answer": "Four states {0, 1, 2, 3} mapped to output levels [0, +V0, 0, -V0].",
+    "expected_document": "rpexp2.pdf",
+    "expected_page": 5
+  },
+  {
+    "question": "How is Manchester encoding realized with logic gates in the line coding experiment?",
+    "expected_answer": "By XOR of the NRZ data with the clock (IC 7486, with an IC 7404 inverter).",
+    "expected_document": "rpexp2.pdf",
+    "expected_page": 7
+  },
+  {
+    "question": "Why is the AMI output scaled to 3.3 V instead of 5 V in the line coding hardware?",
+    "expected_answer": "Because of TTL logic-level constraints and the op-amp supply rails.",
+    "expected_document": "rpexp2.pdf",
+    "expected_page": 18
+  },
+  {
+    "question": "Which real-world systems use Manchester line coding?",
+    "expected_answer": "10BASE-T Ethernet (IEEE 802.3), RFID tags (ISO 15693) and NFC.",
+    "expected_document": "rpexp2.pdf",
+    "expected_page": 20
+  },
+  {
+    "question": "What is the conclusion of the line coding experiment?",
+    "expected_answer": "Unipolar RZ, Manchester and AMI were implemented in hardware and MLT-3 was simulated; the trade-offs between DC bias, bandwidth and clock recovery were analysed.",
+    "expected_document": "rpexp2.pdf",
+    "expected_page": 21
+  }
+]

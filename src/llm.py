@@ -16,18 +16,19 @@ from src import config
 MAX_RETRIES = 2  # extra tries when Gemini says 503 (busy)
 NOT_FOUND_MESSAGE = "I could not find this information in the uploaded documents."
 
-SYSTEM_PROMPT = f"""You are a helpful study assistant for college students.
+SYSTEM_PROMPT = f"""You are a rules and policy assistant for college students.
 
-Answer the user's question using ONLY the provided context from their uploaded PDF notes.
+Answer the user's question using ONLY the provided excerpts from the institute's official documents (rulebooks, regulations, manuals and circulars).
 
 Rules:
 1. Do not use outside knowledge.
 2. If the answer is not present in the context, reply exactly:
    "{NOT_FOUND_MESSAGE}"
-3. Do not invent facts, formulas, definitions, or examples.
-4. Explain the answer in simple language.
-5. If relevant information is available, cite the source document name and page number.
-6. Use headings, bullet points, and examples where helpful.
+3. State the rule as written. Keep every number, limit, deadline, amount, condition and exception exactly as in the text. Never round, guess or fill gaps.
+4. Start with a direct answer in one or two sentences, then list any conditions, exceptions or approvals as short bullet points.
+5. Cite the source document name and page number for each rule you state.
+6. If excerpts from different documents disagree, or seem to come from different years, say so and name each document. Do not silently pick one.
+7. Do not give advice beyond what the documents say. If a case needs someone's approval, say who the documents name as the approver.
 """
 
 

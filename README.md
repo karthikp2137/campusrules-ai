@@ -1,12 +1,12 @@
-# CampusNotes AI
+# CampusRules AI
  
-**Ask questions from your college PDF notes and get answers grounded only in what you uploaded, with the file name, page number and exact passage for every answer.**
+**Ask questions about college rules and policies and get answers grounded only in the official PDFs you uploaded, with the file name, page number and exact passage for every answer.**
  
 ## Problem Statement
  
-Studying from long PDF notes means a lot of scrolling and searching. A general chatbot can answer questions quickly, but it may mix in outside knowledge or invent facts, and it never tells you where an answer came from. For revision, that is a problem: you need answers you can trust and verify.
+Academic rules, fee notices and policy circulars are long PDFs, and the answer to a simple question (How many credits can I register for? What is the penalty for this?) is buried on one page. A general chatbot answers quickly but may invent a limit, quote another college's rule, or give no source. For rules, a wrong number is worse than no answer, so you need an answer you can check against the page it came from.
  
-CampusNotes AI solves this with Retrieval-Augmented Generation (RAG). It searches only your uploaded notes, gives the best matching passages to a language model, and shows exactly which PDF and page each answer came from. If the answer is not in your notes, it says so instead of guessing.
+CampusRules AI solves this with Retrieval-Augmented Generation (RAG). It searches only the uploaded documents, gives the best matching passages to a language model with strict instructions to keep every number and condition exactly as written, and shows which PDF and page each answer came from. If the answer is not in the documents, it says so instead of guessing. It is a lookup aid, not official advice: rules change, so confirm anything important with the official source.
  
 ## Features
  
@@ -14,7 +14,7 @@ CampusNotes AI solves this with Retrieval-Augmented Generation (RAG). It searche
 - Page-by-page text extraction, so every passage keeps its file name and page number
 - Overlapping text chunks, so ideas are not cut in half at chunk boundaries
 - Local embeddings (SentenceTransformers `all-MiniLM-L6-v2`), so no embedding API cost
-- Persistent vector database (ChromaDB), so your notes survive app restarts
+- Persistent vector database (ChromaDB), so your documents survive app restarts
 - Semantic search that works even with spelling mistakes
 - Answers written by Gemini using only the retrieved passages
 - Citations: source file name and page numbers for every answer
@@ -29,7 +29,7 @@ CampusNotes AI solves this with Retrieval-Augmented Generation (RAG). It searche
  
 ## How RAG Works in This Project
  
-RAG stands for Retrieval-Augmented Generation. Instead of asking a language model to answer from memory, we first look up the relevant parts of your notes, then ask the model to answer using only those parts. It works like an open-book exam: find the right pages first, then write the answer.
+RAG stands for Retrieval-Augmented Generation. Instead of asking a language model to answer from memory, we first look up the relevant parts of your documents, then ask the model to answer using only those parts. It works like an open-book exam: find the right pages first, then write the answer.
  
 **When you upload PDFs (indexing):**
  
@@ -102,9 +102,12 @@ campusnotes-ai/
 │   ├── retriever.py            # Find the best chunks for a question
 │   ├── llm.py                  # Gemini prompt, answer and citations
 │   ├── rag_pipeline.py         # Connects all the steps for the app
-│   └── evaluation.py           # Measures retrieval accuracy
+│   ├── evaluation.py           # Measures retrieval accuracy
+│   └── refusal_check.py        # Checks the app refuses unanswerable questions
 ├── evaluation/
-│   ├── test_questions.json     # Test questions with expected pages
+│   ├── test_questions.json     # Policy test questions with expected pages
+│   ├── test_questions_labs.json # Earlier lab-report test questions
+│   ├── not_found_questions.json # Questions the documents cannot answer
 │   └── evaluation_results.csv  # Results of the last evaluation run
 └── data/                       # Created at runtime, not committed to Git
     ├── uploaded_pdfs/          # Copies of your uploaded PDFs
@@ -176,7 +179,9 @@ The project includes a script that measures retrieval accuracy: for each test qu
 python -m src.evaluation
 ```
  
-The questions live in `evaluation/test_questions.json`, and the per-question results are saved to `evaluation/evaluation_results.csv`. To evaluate your own notes, edit the questions file.
+The questions live in `evaluation/test_questions.json`, and the per-question results are saved to `evaluation/evaluation_results.csv`. To evaluate your own documents, edit the questions file. The current file holds 27 questions about three IIT Kharagpur rulebooks; `evaluation/test_questions_labs.json` keeps the earlier 45-question set about lab reports, which the results below describe.
+
+A second script checks the refusal rule: `python -m src.refusal_check` asks the questions in `evaluation/not_found_questions.json` (topics the documents do not cover, such as a mess menu or a Wi-Fi password) and reports how many the app correctly refuses.
  
 ```text
 Retrieval accuracy = (questions where the correct page is in the top 8) / (total questions) x 100
@@ -233,7 +238,7 @@ GEMINI_API_KEY = "your_real_key_here"
 Notes for deployed apps:
  
 - Storage on the free tier is not permanent, so uploaded PDFs and the database may be reset when the app restarts.
-- All visitors of one deployed app share the same database, so only upload non-private notes to a public demo.
+- All visitors of one deployed app share the same database, so only upload public documents to a public demo.
  
 **Live demo:** https://campusnotes-ai-gftmgyiupvkgknbbaltqzz.streamlit.app/
  
@@ -260,7 +265,8 @@ Notes for deployed apps:
 - **Text PDFs only.** Scanned PDFs (pictures of pages) contain no extractable text, so they are rejected with a clear message. There is no OCR.
 - **No conversation memory.** Each question is answered on its own, so follow-ups like "explain that more" do not work.
 - **Text only.** Diagrams, images and tables are not understood, and equations can come out of the PDF garbled.
-- **Answers can add small extras.** Despite the strict prompt, the model sometimes rephrases or elaborates slightly beyond the notes. Use **View retrieved context** to verify.
+- **Answers can add small extras.** Despite the strict prompt, the model sometimes rephrases or elaborates slightly beyond the documents. Use **View retrieved context** to verify.
+- **Rules documents can be outdated or overlap.** A rulebook from one year and a circular from another may state different limits. The prompt tells the model to flag disagreements, but it cannot know which document is current, so check the official source.
 - **Citations follow the model.** The sources list shows the pages the answer mentions; if the answer names no pages, all retrieved pages are shown.
 - **Retrieval can miss vague or ambiguous questions**, especially when several similar documents are stored (87% at top 8 on the 45-question test set with 5 lab reports loaded, 73% at top 5).
 - **Long chunks are partly invisible to search.** The embedding model reads only the first 256 tokens of a chunk, and text full of binary strings, equations or code uses many tokens, so some chunks are only partly searchable.
