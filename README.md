@@ -274,7 +274,7 @@ Notes for deployed apps:
 - Storage on the free tier is not permanent, so uploaded PDFs and the database may be reset when the app restarts.
 - All visitors of one deployed app share the same database, so only upload public documents to a public demo.
  
-**Live demo:** https://campusnotes-ai-gftmgyiupvkgknbbaltqzz.streamlit.app/
+**Live demo:** https://campusrules-ai-gftmgyiupvkgknbbaltqzz.streamlit.app/
 
 > **Note:** the free demo may be asleep and take 1 to 3 minutes to wake up. It also shares a free Gemini quota of about 20 questions a day, so it may stop answering for a while.
  
